@@ -1,0 +1,37 @@
+{
+  "format": "weekwheel/1",
+  "date": "2024-01-08",
+  "duration": 60,
+  "people": [
+    {
+      "name": "",
+      "zone": "Asia/Shanghai",
+      "from": 540,
+      "to": 1080,
+      "days": 31
+    },
+    {
+      "name": "",
+      "zone": "Australia/Sydney",
+      "from": 540,
+      "to": 1080,
+      "days": 31
+    },
+    {
+      "name": "",
+      "zone": "Europe/Zurich",
+      "from": 540,
+      "to": 1080,
+      "days": 31
+    },
+    {
+      "name": "",
+      "zone": "America/Los_Angeles",
+      "from": 540,
+      "to": 1080,
+      "days": 31
+    }
+  ],
+  "title": "Four-city handoff",
+  "selected": null
+}

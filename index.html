@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Plan one meeting across time zones. Compare local hours and download an invitation without a server.">
+  <title>Weekwheel · 跨时区会议</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='32' height='32' rx='9' fill='%23212040'/%3E%3Cpath d='M5 13q8 24 14 0' fill='none' stroke='%239eefcc' stroke-width='4'/%3E%3Cpath d='M14 13q8 24 14 0' fill='none' stroke='%23ffb77b' stroke-width='4'/%3E%3Ccircle cx='16' cy='7' r='3' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/style.css">
+  <script defer src="src/engine.js"></script>
+  <script defer src="src/cities.js"></script>
+  <script defer src="src/locale.js"></script>
+  <script defer src="src/art.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+<header class="frame">
+  <div class="wordmark">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="13" fill="#232440"/>
+      <path d="M7 16Q14 42 22 16" fill="none" stroke="#9ceccb" stroke-width="5" stroke-linecap="round"/>
+      <path d="M18 16Q26 42 33 16" fill="none" stroke="#ffb57f" stroke-width="5" stroke-linecap="round"/>
+      <circle fill="#fffbec" cx="20" cy="8" r="3"/>
+    </svg>
+    <strong>Weekwheel</strong>
+  </div>
+  <nav>
+    <button id="load" data-text="load" data-icon="open"></button>
+    <button id="save" data-text="save" data-icon="save"></button>
+    <button id="help" data-text="help" data-icon="help"></button>
+    <button id="lang" data-text="lang"></button>
+  </nav>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</header>
+<main class="frame">
+  <div class="toolbar">
+    <h1><button id="title"></button></h1>
+    <div class="options">
+      <div class="date-control">
+        <button id="prev" data-icon="left" data-text="prev"></button>
+        <input type="date" id="date" min="2000-01-01" max="2099-12-31">
+        <button id="next" data-icon="right" data-text="next"></button>
+      </div>
+      <label class="drop duration"><span data-draw="clock"></span><select id="duration"></select><span data-draw="down"></span></label>
+      <button id="week" data-text="week" data-icon="week"></button>
+    </div>
+  </div>
+  <section id="board" aria-labelledby="boardTitle">
+    <div class="board-head">
+      <h2 id="boardTitle" data-t="board"></h2>
+      <div class="legend">
+        <span><i class="swatch work"></i><span data-t="work"></span></span>
+        <span><i class="swatch off"></i><span data-t="off"></span></span>
+        <span><i class="swatch rest"></i><span data-t="rest"></span></span>
+        <span><i class="swatch choice"></i><span data-t="choice"></span></span>
+      </div>
+    </div>
+    <div id="chart">
+      <div class="row axis">
+        <span id="reference"></span>
+        <div id="ticks"></div>
+        <span data-t="local"></span>
+      </div>
+      <div id="rows"></div>
+      <div id="handle" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0">
+        <div id="cursor"><i></i><b></b></div>
+      </div>
+    </div>
+    <div id="dateNote" hidden></div>
+    <div class="board-foot">
+      <button id="add" data-icon="plus" data-text="add"></button>
+      <span id="dragHint" data-t="drag"></span>
+      <div class="nudge">
+        <button id="back" data-icon="left" data-text="back"></button>
+        <span id="chosenClock"></span>
+        <button id="forward" data-icon="right" data-text="forward"></button>
+      </div>
+    </div>
+  </section>
+  <div class="lower">
+    <section class="proposals" aria-labelledby="suggestTitle">
+      <div class="suggest-head">
+        <h2 id="suggestTitle" data-t="suggest"></h2>
+        <label class="drop sort"><span data-draw="sort"></span><select id="sort"></select><span data-draw="down"></span></label>
+      </div>
+      <p id="resultCaption"></p>
+      <div id="choices"></div>
+      <button id="more"></button>
+    </section>
+    <section class="summary" aria-labelledby="summaryTitle">
+      <div class="postmark" aria-hidden="true" id="postmark"></div>
+      <h2 id="summaryTitle" data-t="summary"></h2>
+      <div id="summaryInfo"></div>
+      <div class="export">
+        <button id="copy" data-text="copy" data-icon="copy"></button>
+        <button id="ics" data-text="ics" data-icon="download"></button>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="frame">
+  <span data-draw="privacy"></span><span id="privacy" data-t="private"></span>
+  <button id="reset" data-text="reset" data-icon="reset"></button>
+</footer>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="dialog-title">
+    <h2 id="dialogTitle"></h2>
+    <button id="close" data-text="close" data-icon="close"></button>
+  </div>
+  <div id="panel"></div>
+</dialog>
+<div role="status" id="toast"></div>
+<noscript>请启用 JavaScript。 JavaScript is required.</noscript>
+</body>
+</html>

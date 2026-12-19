@@ -1,0 +1,30 @@
+{
+  "format": "weekwheel/1",
+  "date": "2024-11-03",
+  "duration": 45,
+  "people": [
+    {
+      "name": "",
+      "zone": "America/New_York",
+      "from": 540,
+      "to": 1080,
+      "days": 31
+    },
+    {
+      "name": "",
+      "zone": "Asia/Shanghai",
+      "from": 540,
+      "to": 1080,
+      "days": 31
+    },
+    {
+      "name": "",
+      "zone": "Europe/London",
+      "from": 540,
+      "to": 1080,
+      "days": 31
+    }
+  ],
+  "title": "New York fall-back",
+  "selected": 28843590
+}

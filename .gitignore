@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.tgz
+weekwheel.html
+*.log
+coverage/
+.DS_Store

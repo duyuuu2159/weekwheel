@@ -1,0 +1,15 @@
+{
+  "name": "weekwheel",
+  "version": "1.0.0",
+  "description": "An offline, daylight-saving-aware meeting planner for distributed teams.",
+  "license": "MIT",
+  "main": "src/engine.js",
+  "files": ["src/", "tools/", "docs/", "examples/", "index.html", "README.zh-CN.md"],
+  "scripts": {
+    "test": "node --test tests/engine.test.cjs tests/cities.test.cjs",
+    "portable": "node tools/inline.cjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "engines": {"node": ">=20"},
+  "keywords": ["time-zone", "meeting", "offline", "calendar", "icalendar", "intl"]
+}
