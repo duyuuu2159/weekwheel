@@ -279,6 +279,13 @@ test("every displayed reason reconciles with the ranking cost for all sample slo
 test("iCalendar escapes reserved text while preserving colons", () => {
   assert.equal(E.icsText("a\\b,c;d:e\r\nnext"), "a\\\\b\\,c\\;d:e\\nnext");
 });
+test("copy summary keeps each local time and its transparent score", () => {
+  const a = atlas(monday, "UTC", {title: "Design sync"});
+  const text = E.summaryText(a, a.best.at, ["Alex"]);
+  assert.match(text, /^Design sync · 45 min\nAlex \(UTC\)/);
+  assert.match(text, / · 0 points$/);
+  assert.equal(text.split("\n").length, 2);
+});
 test("folding counts bytes, includes continuation whitespace and preserves emoji", () => {
   const original = "SUMMARY:" + "😀🌿时间".repeat(50);
   const folded = E.fold(original);

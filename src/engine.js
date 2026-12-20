@@ -284,6 +284,15 @@
         + (next ? iso(end.day) + " " : "") + hm(end.clock) + " " + utc(end.offset);
     });
   }
+  // A copy-ready summary that keeps the local wall times and the transparent
+  // burden score together. It is deliberately plain text for chat and notes.
+  function summaryText(atlas, at = atlas.chosen?.at, names) {
+    const title = assertText(atlas.config.title || "Weekwheel", 100, false, "title");
+    const detail = lines(atlas, at, names);
+    const scores = explain(atlas, at);
+    return [title + " · " + atlas.config.duration + " min",
+      ...detail.map((line, i) => line + " · " + scores[i].score + " points")].join("\n");
+  }
   function calendar(atlas, at, {title, names, uid, now = Date.now()}) {
     const summary = assertText(title, 100, false, "title");
     if (typeof uid !== "string" || !/^[A-Za-z0-9._@-]{1,180}$/.test(uid)) fail("uid");
@@ -300,6 +309,6 @@
   return Object.freeze({
     MIN, MAX, DAY, STEP, LIMIT, MAX_LENGTH, FORMAT, OFF, REST, WORK,
     pad, iso, weekday, hm, utc, dayOf, parseTime, local, canonical, person, validate, parse, initial,
-    state, burden, plan, ranges, rank, explain, lines, calendar, icsText, fold
+    state, burden, plan, ranges, rank, explain, lines, summaryText, calendar, icsText, fold
   });
 });
