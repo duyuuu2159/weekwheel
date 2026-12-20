@@ -286,12 +286,13 @@
   }
   // A copy-ready summary that keeps the local wall times and the transparent
   // burden score together. It is deliberately plain text for chat and notes.
-  function summaryText(atlas, at = atlas.chosen?.at, names) {
+  function summaryText(atlas, at = atlas.chosen?.at, names, language = "en") {
     const title = assertText(atlas.config.title || "Weekwheel", 100, false, "title");
     const detail = lines(atlas, at, names);
     const scores = explain(atlas, at);
-    return [title + " · " + atlas.config.duration + " min",
-      ...detail.map((line, i) => line + " · " + scores[i].score + " points")].join("\n");
+    const zh = language === "zh";
+    return [title + " · " + atlas.config.duration + (zh ? " 分钟" : " min"),
+      ...detail.map((line, i) => line + " · " + scores[i].score + (zh ? " 分" : " points"))].join("\n");
   }
   function calendar(atlas, at, {title, names, uid, now = Date.now()}) {
     const summary = assertText(title, 100, false, "title");

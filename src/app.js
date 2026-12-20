@@ -467,7 +467,7 @@
   }
   async function copy() {
     if (!atlas.chosen) return;
-    const text = E.summaryText(atlas, atlas.chosen.at, names());
+    const text = E.summaryText(atlas, atlas.chosen.at, names(), lang);
     try { await navigator.clipboard.writeText(text); notify(t.copied); }
     catch {
       open(t.manual, `<p>${t.clipboard}</p><textarea id="manual" readonly rows="8" aria-label="${t.manual}"></textarea>`);

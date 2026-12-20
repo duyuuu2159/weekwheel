@@ -98,6 +98,11 @@ async function checkView(p, width) {
     await date("2026-12-21");
     assert.equal(await txt("chosenClock"),"17:00");
     assert.match(await txt("resultCaption"),/2 个/);
+    await click("copy");
+    const copiedZh = await p.inputValue("#manual");
+    assert.match(copiedZh,/45 分钟/);
+    assert.match(copiedZh,/0 分/);
+    await p.keyboard.press("Escape");
     await capture(p,"desktop-zh");
     await click("prev");assert.equal(await p.inputValue("#date"),"2026-12-20");
     await click("next");assert.equal(await p.inputValue("#date"),"2026-12-21");
@@ -154,7 +159,9 @@ async function checkView(p, width) {
     assert.notEqual(calendarA.UID, calendarB.UID);
     assert.match(calendarB.DESCRIPTION,/New York/);
     await click("copy");
-    assert.match(await p.inputValue("#manual"),/UTC-05:00/);
+    const copiedEn = await p.inputValue("#manual");
+    assert.match(copiedEn,/UTC-05:00/);
+    assert.match(copiedEn,/points/);
     await p.keyboard.press("Escape");
     const saved = await download(p,"save");
     const restored = E.parse(saved.data.toString());

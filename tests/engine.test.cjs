@@ -244,6 +244,17 @@ test("an independent minute walk agrees on all start scores across mixed boundar
     assert.deepEqual([s.sum, s.worst], [sum, worst]);
   }
 });
+
+test("copy-ready summaries use Chinese units when the UI is Chinese", () => {
+  const a = E.plan({...E.initial(monday), title: "每周同步会"});
+  const names = ["上海", "班加罗尔", "伦敦"];
+  const zh = E.summaryText(a, a.chosen.at, names, "zh");
+  const en = E.summaryText(a, a.chosen.at, ["Shanghai", "Bengaluru", "London"]);
+  assert.match(zh.split("\n")[0], /· 45 分钟$/);
+  assert.match(zh, /上海 \(Asia\/Shanghai\).* · 0 分/);
+  assert.match(en.split("\n")[0], /· 45 min$/);
+  assert.match(en, /Shanghai \(Asia\/Shanghai\).* · 0 points/);
+});
 test("longest plans at the upper date bound can end in the next year", () => {
   const a = atlas(E.MAX, "UTC", {duration: 240, people: Array(E.LIMIT).fill(member())});
   assert.equal(E.iso(E.ranges(a, a.slots.at(-1).at)[0].end.day), "2100-01-01");
