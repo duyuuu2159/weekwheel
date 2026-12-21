@@ -100,6 +100,7 @@ async function checkView(p, width) {
     assert.match(await txt("resultCaption"),/2 个/);
     await click("copy");
     const copiedZh = await p.inputValue("#manual");
+    assert.match(copiedZh,/UTC 2026-12-21 09:00 → 2026-12-21 09:45/);
     assert.match(copiedZh,/45 分钟/);
     assert.match(copiedZh,/0 分/);
     await p.keyboard.press("Escape");
