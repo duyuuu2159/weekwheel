@@ -6,6 +6,8 @@
 
 ![A 25-hour date in New York, with the second 01:30 selected](docs/fold-en.png)
 
+**Language links.** Open `weekwheel.html?lang=zh-CN` or append `?lang=en` to the editor URL to choose the initial UI language. Without a recognised value the usual default applies. The language switch stays available.
+
 ## Open it
 
 Double-click **index.html** in the source folder or **weekwheel.html** in a portable release. Select **EN** in the top bar. No server, npm install, browser extension, remote fonts, analytics or calendar credentials.
@@ -13,7 +15,7 @@ Double-click **index.html** in the source folder or **weekwheel.html** in a port
 1. Click the title to rename the event. The first row sets the reference date. Click any person to edit a name, zone, local hours or weekdays. **Add person** accepts a city or a time-zone identifier such as `Pacific/Chatham`.
 2. Select a date and duration. Drag the orange needle, tap a strip or choose a suggestion. The little clocks and local intervals update together. A dashed bar marker means local midnight; a violet line means an offset change.
 3. **Compare week** shows the best fairness pick per date. **Score details** explains the current pick and lets you jump to the option with the smallest total impact instead.
-4. **Copy times** prepares a message, with a manual fallback if clipboard access is blocked. **Download .ics** writes one UTC calendar event. This does not email anyone. **Save plan** keeps the editable JSON on your device.
+4. **Copy times** prepares a message with the exact UTC start/end, every participant's local start/end, UTC offset and transparent burden score. It also reports the aggregate out-of-hours status before the score-rule line, so recipients can tell whether the slot needs adjustment without this page. The UTC anchor distinguishes repeated local times and makes midnight crossings explicit. Duration and score units follow the selected UI language. There is a manual fallback if clipboard access is blocked. **Download .ics** writes one UTC calendar event. This does not email anyone. **Save plan** keeps the editable JSON on your device.
 
 No automatic persistence: reloading starts with the next Shanghai weekday. Files can include names and times; review before sharing. All calculations run locally in the browser.
 

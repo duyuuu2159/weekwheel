@@ -244,6 +244,17 @@ test("an independent minute walk agrees on all start scores across mixed boundar
     assert.deepEqual([s.sum, s.worst], [sum, worst]);
   }
 });
+
+test("copy-ready summaries use Chinese units when the UI is Chinese", () => {
+  const a = E.plan({...E.initial(monday), title: "每周同步会"});
+  const names = ["上海", "班加罗尔", "伦敦"];
+  const zh = E.summaryText(a, a.chosen.at, names, "zh");
+  const en = E.summaryText(a, a.chosen.at, ["Shanghai", "Bengaluru", "London"]);
+  assert.match(zh.split("\n")[0], /^每周同步会 · UTC 2024-01-08 09:00 → 2024-01-08 09:45 · 45 分钟$/);
+  assert.match(zh, /上海 \(Asia\/Shanghai\).* · 0 分/);
+  assert.match(en.split("\n")[0], /^每周同步会 · UTC 2024-01-08 09:00 → 2024-01-08 09:45 · 45 min$/);
+  assert.match(en, /Shanghai \(Asia\/Shanghai\).* · 0 points/);
+});
 test("longest plans at the upper date bound can end in the next year", () => {
   const a = atlas(E.MAX, "UTC", {duration: 240, people: Array(E.LIMIT).fill(member())});
   assert.equal(E.iso(E.ranges(a, a.slots.at(-1).at)[0].end.day), "2100-01-01");
@@ -278,6 +289,45 @@ test("every displayed reason reconciles with the ranking cost for all sample slo
 });
 test("iCalendar escapes reserved text while preserving colons", () => {
   assert.equal(E.icsText("a\\b,c;d:e\r\nnext"), "a\\\\b\\,c\\;d:e\\nnext");
+});
+test("copy summary keeps each local time and its transparent score", () => {
+  const a = atlas(monday, "UTC", {title: "Design sync"});
+  const text = E.summaryText(a, a.best.at, ["Alex"]);
+  assert.match(text, /^Design sync · UTC 2024-01-08 13:00 → 2024-01-08 13:45 · 45 min\nAlex \(UTC\)/);
+  assert.match(text, / · 0 points\nStatus: everyone is within working hours\.\nScoring: 2 points per non-work minute; \+1 on rest days and \+3 at night \(22:00–07:00\)\. Scheduled night work is exempt\.$/);
+  assert.equal(text.split("\n").length, 4);
+});
+test("copy summary explains its score formula in the selected language", () => {
+  const a = atlas(monday, "UTC", {title: "每周同步会"});
+  const zh = E.summaryText(a, a.best.at, ["小林"], "zh");
+  const en = E.summaryText(a, a.best.at, ["Alex"], "en");
+  assert.equal(zh.split("\n").at(-1), "评分规则：非工作时间每分钟 2 分；休息日额外 +1 分，22:00–次日 07:00 夜间额外 +3 分；已排定工作时间不计夜间罚分。");
+  assert.equal(en.split("\n").at(-1), "Scoring: 2 points per non-work minute; +1 on rest days and +3 at night (22:00–07:00). Scheduled night work is exempt.");
+});
+test("copy summary surfaces aggregate out-of-hours status", () => {
+  const a = atlas(monday, "UTC", {title: "早会"});
+  const text = E.summaryText(a, epoch("2024-01-08T08:00:00"), ["Alex"], "zh");
+  assert.match(text, /状态：1 人有班外时间（共 45 分钟）。/);
+  assert.match(E.summaryText(a, epoch("2024-01-08T08:00:00"), ["Alex"]), /Status: 1 participant has out-of-hours time \(45 minutes total\)\./);
+  const split = E.plan({...E.initial(monday), people: [member("UTC"), member("UTC", {name:"", from:420, to:900})]});
+  const mixed = E.summaryText(split, epoch("2024-01-08T08:00:00"), ["Alex", "Rin"], "zh");
+  assert.match(mixed, /状态：1 人有班外时间（共 45 分钟）。/);
+  const two = E.plan({...E.initial(monday), people: [member("UTC"), member("UTC")]});
+  assert.match(E.summaryText(two, epoch("2024-01-08T08:00:00"), ["Alex", "Rin"]), /Status: 2 participants have out-of-hours time \(90 minutes total\)\./);
+});
+test("copy summary pins repeated local times to an exact UTC interval", () => {
+  const a = atlas("2024-11-03", "America/New_York", {duration: 45, title: "Weekly sync"});
+  const first = E.summaryText(a, epoch("2024-11-03T05:30:00"), ["New York"]);
+  const second = E.summaryText(a, epoch("2024-11-03T06:30:00"), ["New York"]);
+  assert.match(first, /^Weekly sync · UTC 2024-11-03 05:30 → 2024-11-03 06:15 · 45 min\n/);
+  assert.match(second, /^Weekly sync · UTC 2024-11-03 06:30 → 2024-11-03 07:15 · 45 min\n/);
+  assert.match(first, /01:30 UTC-04:00 → 01:15 UTC-05:00/);
+  assert.match(second, /01:30 → 02:15 UTC-05:00/);
+});
+test("copy summary shows the end date when a meeting crosses UTC midnight", () => {
+  const a = atlas(monday, "UTC", {duration: 45, title: "Weekly sync"});
+  const text = E.summaryText(a, epoch("2024-01-08T23:30:00"), ["Alex"]);
+  assert.match(text, /^Weekly sync · UTC 2024-01-08 23:30 → 2024-01-09 00:15 · 45 min\n/);
 });
 test("folding counts bytes, includes continuation whitespace and preserves emoji", () => {
   const original = "SUMMARY:" + "😀🌿时间".repeat(50);

@@ -284,6 +284,32 @@
         + (next ? iso(end.day) + " " : "") + hm(end.clock) + " " + utc(end.offset);
     });
   }
+  // A copy-ready summary that keeps the local wall times and the transparent
+  // burden score together. It is deliberately plain text for chat and notes.
+  function summaryText(atlas, at = atlas.chosen?.at, names, language = "en") {
+    const title = assertText(atlas.config.title || "Weekwheel", 100, false, "title");
+    const detail = lines(atlas, at, names);
+    const scores = explain(atlas, at);
+    const zh = language === "zh";
+    const end = at + atlas.config.duration;
+    const startDay = Math.floor(at / DAY), endDay = Math.floor(end / DAY);
+    const utcWindow = iso(startDay) + " " + hm(at - startDay * DAY) + " → "
+      + iso(endDay) + " " + hm(end - endDay * DAY);
+    const outsidePeople = scores.filter(item => item.outside > 0).length;
+    const outsideMinutes = scores.reduce((sum, item) => sum + item.outside, 0);
+    const status = zh
+      ? (outsideMinutes
+        ? `状态：${outsidePeople} 人有班外时间（共 ${outsideMinutes} 分钟）。`
+        : "状态：全员在工作时间内。")
+      : (outsideMinutes
+        ? `Status: ${outsidePeople} participant${outsidePeople === 1 ? "" : "s"} ${outsidePeople === 1 ? "has" : "have"} out-of-hours time (${outsideMinutes} minutes total).`
+        : "Status: everyone is within working hours.");
+    const scoring = zh
+      ? "评分规则：非工作时间每分钟 2 分；休息日额外 +1 分，22:00–次日 07:00 夜间额外 +3 分；已排定工作时间不计夜间罚分。"
+      : "Scoring: 2 points per non-work minute; +1 on rest days and +3 at night (22:00–07:00). Scheduled night work is exempt.";
+    return [title + " · UTC " + utcWindow + " · " + atlas.config.duration + (zh ? " 分钟" : " min"),
+      ...detail.map((line, i) => line + " · " + scores[i].score + (zh ? " 分" : " points")), status, scoring].join("\n");
+  }
   function calendar(atlas, at, {title, names, uid, now = Date.now()}) {
     const summary = assertText(title, 100, false, "title");
     if (typeof uid !== "string" || !/^[A-Za-z0-9._@-]{1,180}$/.test(uid)) fail("uid");
@@ -300,6 +326,6 @@
   return Object.freeze({
     MIN, MAX, DAY, STEP, LIMIT, MAX_LENGTH, FORMAT, OFF, REST, WORK,
     pad, iso, weekday, hm, utc, dayOf, parseTime, local, canonical, person, validate, parse, initial,
-    state, burden, plan, ranges, rank, explain, lines, calendar, icsText, fold
+    state, burden, plan, ranges, rank, explain, lines, summaryText, calendar, icsText, fold
   });
 });

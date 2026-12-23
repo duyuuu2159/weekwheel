@@ -18,7 +18,10 @@
     return E.initial(E.iso(day));
   }
   let atlas = E.plan(sample()), mode = "fair", expanded = false;
-  let lang = "zh", t = WheelLocale[lang], dlgToken = 0, messageTimer, drag = null;
+  const linkedLocale = new URLSearchParams(location.search).get("lang")?.toLowerCase();
+  const linkedLanguage = ["zh", "zh-cn", "zh-hans"].includes(linkedLocale) ? "zh"
+    : linkedLocale === "en" ? "en" : null;
+  let lang = linkedLanguage ?? "zh", t = WheelLocale[lang], dlgToken = 0, messageTimer, drag = null;
   let layout = [], order = [];
   const nameOf = p => p.name || C.label(p.zone, lang);
   const names = () => atlas.config.people.map(nameOf);
@@ -467,8 +470,7 @@
   }
   async function copy() {
     if (!atlas.chosen) return;
-    const text = title() + " · " + atlas.config.duration + t.unit + "\n"
-      + E.lines(atlas, atlas.chosen.at, names()).join("\n");
+    const text = E.summaryText(atlas, atlas.chosen.at, names(), lang);
     try { await navigator.clipboard.writeText(text); notify(t.copied); }
     catch {
       open(t.manual, `<p>${t.clipboard}</p><textarea id="manual" readonly rows="8" aria-label="${t.manual}"></textarea>`);
