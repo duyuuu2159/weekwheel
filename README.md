@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/weekwheel). This repository preserves the original versions and history.
+
 # Weekwheel
 
 [简体中文](README.zh-CN.md) · [Scheduling model](docs/model.md) · [Example plans](examples/) · [MIT](LICENSE)
